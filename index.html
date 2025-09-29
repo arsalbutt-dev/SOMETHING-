@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Meerab ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Neue', cursive;
+      background: linear-gradient(135deg, #f9ecec, #fcdada);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #4a2c2a;
+      overflow: hidden;
+    }
+    .container {
+      max-width: 600px;
+      padding: 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      position: relative;
+    }
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+    #yesBtn {
+      background-color: #28a745;
+      color: white;
+      z-index: 1;
+    }
+    #yesBtn:hover {
+      background-color: #218838;
+    }
+    #noBtn {
+      background-color: #dc3545;
+      color: white;
+    }
+    /* Hearts Animation for second page */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 24px;
+      animation: fall 3s linear infinite;
+      z-index: 9999;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- First Page -->
+  <div class="container" id="page1">
+    <h1>Hey Meerab ❤️</h1>
+    <p>
+      Meerab I know I have asked you many times before
+      And every time you said no but still I could not stop loving you
+      My heart never gives up on you and it never will
+      I love you truly and I always will
+      So once again I just want to ask
+      Do you love me too 💕
+      (Plz answer from the following options)
+    </p>
+    <div class="buttons">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+  </div>
+
+  <!-- Second Page -->
+  <div class="container" id="page2" style="display:none;">
+    <h1>I knew it ❤️</h1>
+    <p>
+      Meerab I always had a feeling that you felt the same way I do  
+      And your 'Yes' is the most beautiful thing in my world  
+      I don’t just want a few days I want a lifetime with you  
+      Every smile every tear every night and every morning I want with you  
+      You are the answer to my prayers the reality of my dreams  
+      And now I don’t need anything else just you
+    </p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+
+    // No button teleport (but stays visible)
+    noBtn.addEventListener("click", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // Yes button opens 2nd page + animation
+    yesBtn.addEventListener("click", () => {
+      page1.style.display = "none";
+      page2.style.display = "block";
+      launchHearts();
+    });
+
+    // Hearts animation function
+    function launchHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = Math.random() > 0.5 ? "💖" : "🌸";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 3000);
+      }, 500);
+    }
+  </script>
+</body>
+  </html>
